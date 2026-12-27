@@ -40,19 +40,27 @@ The `bcm` package is a new implementation, written in December 2026. It is not t
 
 The effective conductivity integrates the bulk MFP spectrum $K(\Lambda)$ against a suppression function $S(\Lambda)$ set by the geometry:
 
-$$\kappa_{\rm eff} = \int_0^\infty K(\Lambda)\,S(\Lambda)\,d\Lambda$$
+```math
+\kappa_{\rm eff} = \int_0^\infty K(\Lambda)\,S(\Lambda)\,d\Lambda
+```
 
 The BCM approximates both with logistic functions. The normalized cumulative bulk conductivity is
 
-$$\alpha(\Lambda) = \frac{1}{\kappa_{\rm bulk}}\int_0^\Lambda K(\Lambda')\,d\Lambda' \approx \frac{1}{1 + \Lambda_0/\Lambda}$$
+```math
+\alpha(\Lambda) = \frac{1}{\kappa_{\rm bulk}}\int_0^\Lambda K(\Lambda')\,d\Lambda' \approx \frac{1}{1 + \Lambda_0/\Lambda}
+```
 
 and the suppression function is
 
-$$S(\Lambda) \approx \frac{S(0)}{1 + \Lambda/L_c}$$
+```math
+S(\Lambda) \approx \frac{S(0)}{1 + \Lambda/L_c}
+```
 
 The integral then has a closed form:
 
-$$\kappa_{\rm eff} = \kappa_{\rm bulk}\,S(0)\,\Xi({\rm Kn}), \qquad \Xi({\rm Kn}) = \frac{1 + {\rm Kn}\,(\ln {\rm Kn} - 1)}{({\rm Kn}-1)^2}, \qquad {\rm Kn} = \frac{\Lambda_0}{L_c}$$
+```math
+\kappa_{\rm eff} = \kappa_{\rm bulk}\,S(0)\,\Xi({\rm Kn}), \qquad \Xi({\rm Kn}) = \frac{1 + {\rm Kn}\,(\ln {\rm Kn} - 1)}{({\rm Kn}-1)^2}, \qquad {\rm Kn} = \frac{\Lambda_0}{L_c}
+```
 
 | Symbol | Meaning |
 |---|---|
