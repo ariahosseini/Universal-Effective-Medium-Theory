@@ -1,0 +1,50 @@
+"""Ballistic Correction Model (BCM) for thermal conductivity in nanostructures.
+
+This is a new implementation of the published model. It is not the code that
+produced the results in the papers.
+
+Papers (cited in the docstrings by the short names on the left):
+
+IJHMT 2022a : Hosseini et al., Int. J. Heat Mass Transf. 183, 122040 (arXiv:2105.10613)
+IJHMT 2022b : Hosseini et al., Int. J. Heat Mass Transf. 195, 123191 (arXiv:2203.13279)
+APL 2023    : Hosseini et al., Appl. Phys. Lett. 122, 262202
+
+Equation numbers for the first two refer to the arXiv versions. Lengths are in
+metres, temperatures in K and conductivities in W/(m K).
+"""
+
+from .bulk import BulkProperties, MFPCurve, bulk_properties, fit_lambda0, load_curve
+from .core import dxi, suppression, xi, xi_spectrum, xi_two_lengths
+from .geometry import (
+    Geometry,
+    aligned_pores,
+    circular_wire,
+    combine,
+    film_cross_plane,
+    film_in_plane,
+    square_wire,
+)
+from .model import Result, compare, kappa_eff
+
+__all__ = [
+    "BulkProperties",
+    "Geometry",
+    "MFPCurve",
+    "Result",
+    "aligned_pores",
+    "bulk_properties",
+    "circular_wire",
+    "combine",
+    "compare",
+    "dxi",
+    "film_cross_plane",
+    "film_in_plane",
+    "fit_lambda0",
+    "kappa_eff",
+    "load_curve",
+    "square_wire",
+    "suppression",
+    "xi",
+    "xi_spectrum",
+    "xi_two_lengths",
+]
