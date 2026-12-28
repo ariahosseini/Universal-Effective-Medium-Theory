@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the paper that matches your use of this repository."
 title: "Ballistic Correction Model"
 type: software
+doi: 10.5281/zenodo.25702007
 authors:
   - family-names: Hosseini
     given-names: S. Aria
