@@ -1,4 +1,4 @@
-# Universal Effective Medium Theory
+# Ballistic Correction Model
 
 The **Ballistic Correction Model (BCM)** is a closed-form estimate of lattice thermal conductivity in nanostructured dielectrics: porous materials, thin films and nanowires.
 
@@ -10,7 +10,7 @@ Lambda_0 is the characteristic phonon mean free path of the bulk material, L_c i
 ## Install
 
 ```bash
-pip install universal-effective-medium-theory
+pip install ballistic-correction-model
 ```
 
 The import name is `bcm`:

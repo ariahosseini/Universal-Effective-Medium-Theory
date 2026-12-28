@@ -8,7 +8,7 @@ Publishing a GitHub release uploads the package to PyPI and archives the reposit
 
    | Field | Value |
    |---|---|
-   | PyPI project name | `universal-effective-medium-theory` |
+   | PyPI project name | `ballistic-correction-model` |
    | Owner | `ariahosseini` |
    | Repository name | `Universal-Effective-Medium-Theory` |
    | Workflow name | `release.yml` |

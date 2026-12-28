@@ -27,7 +27,7 @@ from .geometry import (
 )
 from .model import Result, compare, kappa_eff
 
-__version__ = version("universal-effective-medium-theory")
+__version__ = version("ballistic-correction-model")
 
 __all__ = [
     "BulkProperties",

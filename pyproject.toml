@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "universal-effective-medium-theory"
+name = "ballistic-correction-model"
 version = "0.1.0"
 description = "Ballistic Correction Model (BCM): closed-form thermal conductivity of nanostructured dielectrics"
 readme = "docs/pypi.md"
