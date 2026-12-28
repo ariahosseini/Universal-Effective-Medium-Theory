@@ -1,5 +1,7 @@
 # Universal Effective Medium Theory
 
+[![PyPI](https://img.shields.io/pypi/v/ballistic-correction-model)](https://pypi.org/project/ballistic-correction-model/) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25702007.svg)](https://doi.org/10.5281/zenodo.25702007)
+
 Data and code for the **Ballistic Correction Model (BCM)**, a closed-form estimate of lattice thermal conductivity in nanostructured dielectrics: porous materials, thin films and nanowires.
 
 At the nanoscale, phonons with long mean free paths (MFPs) stop diffusing, and Fourier's law overestimates heat flow. The Boltzmann transport equation (BTE) captures this but is expensive to solve. The BCM keeps the full spread of phonon MFPs, unlike gray models, and reduces the problem to one Knudsen number.
@@ -16,9 +18,7 @@ At the nanoscale, phonons with long mean free paths (MFPs) stop diffusing, and F
 ## Quick start
 
 ```bash
-git clone https://github.com/ariahosseini/Universal-Effective-Medium-Theory.git
-cd Universal-Effective-Medium-Theory
-pip install -e .
+pip install ballistic-correction-model
 ```
 
 ```python
@@ -148,6 +148,8 @@ Materials are AlAs, AlN, GaAs, GaN, GaP, Ge, InAs, InP, Si and Sn, and the alloy
 To rebuild the derived tables and the figures, and to run the tests:
 
 ```bash
+git clone https://github.com/ariahosseini/Universal-Effective-Medium-Theory.git
+cd Universal-Effective-Medium-Theory
 pip install -e ".[dev]"
 python scripts/build_tables.py
 python scripts/plot_closed_form_vs_spectrum.py
@@ -200,7 +202,7 @@ Lifetimes for each material are in [`Phonon-Lifetime/`](Phonon-Lifetime).
 2. S. A. Hosseini, S. Khanniche, G. J. Snyder, S. Huberman, P. A. Greaney, G. Romano. *Mode- and space-resolved thermal transport of alloy nanostructures.* Int. J. Heat Mass Transf. **195**, 123191 (2022). [arXiv:2203.13279](https://arxiv.org/abs/2203.13279). Extends it to porous alloys.
 3. S. A. Hosseini, A. Greaney, G. Romano. *Reduced-order model to predict thermal conductivity of dimensionally confined materials.* Appl. Phys. Lett. **122**, 262202 (2023). [doi:10.1063/5.0149792](https://doi.org/10.1063/5.0149792). Covers films, porous films and wires.
 
-The bulk data were computed with [almaBTE](https://arxiv.org/abs/1704.04142). If you use this repository, please cite the paper that matches your use; [`CITATION.cff`](CITATION.cff) has the details.
+The bulk data were computed with [almaBTE](https://arxiv.org/abs/1704.04142). If you use this repository, please cite the paper that matches your use; [`CITATION.cff`](CITATION.cff) has the details. To cite the software itself, use [doi:10.5281/zenodo.25702007](https://doi.org/10.5281/zenodo.25702007), which always leads to the latest version.
 
 ## License
 

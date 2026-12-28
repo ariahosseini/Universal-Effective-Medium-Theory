@@ -20,6 +20,7 @@ Publishing a GitHub release uploads the package to PyPI and archives the reposit
 
 1. Set `version` in `pyproject.toml` and merge it. PyPI never accepts the same version twice.
 2. Publish a GitHub release tagged `v` plus that version, such as `v0.1.0`. The upload stops if they differ.
-3. After the first release, add the Zenodo DOI for all versions to `README.md` and `CITATION.cff`.
+
+The DOI in `README.md` and `CITATION.cff` covers all versions, so it does not change between releases.
 
 `.zenodo.json` sets the title, authors and description of the Zenodo record. Zenodo uses it instead of `CITATION.cff`.
