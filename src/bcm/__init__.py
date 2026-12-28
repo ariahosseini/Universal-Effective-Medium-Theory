@@ -12,6 +12,8 @@ Equation numbers for the first two refer to the arXiv versions. Lengths are in
 metres, temperatures in K and conductivities in W/(m K).
 """
 
+from importlib.metadata import version
+
 from .bulk import BulkProperties, MFPCurve, bulk_properties, fit_lambda0, load_curve
 from .core import dxi, suppression, xi, xi_spectrum, xi_two_lengths
 from .geometry import (
@@ -24,6 +26,8 @@ from .geometry import (
     square_wire,
 )
 from .model import Result, compare, kappa_eff
+
+__version__ = version("universal-effective-medium-theory")
 
 __all__ = [
     "BulkProperties",
