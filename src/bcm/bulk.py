@@ -71,15 +71,24 @@ def fit_lambda0(mfp, alpha):
 
 
 def raw_data_dir():
-    """Folder with the raw curves: $BCM_RAW_DATA, or the one in this checkout."""
+    """Folder with the raw curves.
+
+    $BCM_RAW_DATA if set, then the copy inside an installed package, then the
+    folder in this checkout.
+    """
     env = os.environ.get("BCM_RAW_DATA")
-    folder = Path(env) if env else Path(__file__).resolve().parents[2] / RAW_FOLDER
-    if not folder.is_dir():
-        raise FileNotFoundError(
-            f"Raw curves not found at {folder}. Work from a clone of the repository "
-            f"(pip install -e .) or set BCM_RAW_DATA to its {RAW_FOLDER} folder."
-        )
-    return folder
+    if env:
+        candidates = [Path(env)]
+    else:
+        here = Path(__file__).resolve()
+        candidates = [here.parent / "raw_curves", here.parents[2] / RAW_FOLDER]
+    for folder in candidates:
+        if folder.is_dir():
+            return folder
+    raise FileNotFoundError(
+        f"Raw curves not found at {' or '.join(map(str, candidates))}. Reinstall the package, "
+        f"or set BCM_RAW_DATA to the repository's {RAW_FOLDER} folder."
+    )
 
 
 @lru_cache(maxsize=4)

@@ -1,0 +1,21 @@
+{
+  "title": "Ballistic Correction Model: thermal conductivity of nanostructured materials",
+  "upload_type": "software",
+  "description": "<p>Python package and bulk phonon data for the Ballistic Correction Model (BCM), a closed-form estimate of lattice thermal conductivity in porous materials, thin films and nanowires. It includes 442 almaBTE cumulative thermal conductivity curves (200–800 K) for group IV and III–V semiconductors and their alloys, tables of characteristic mean free paths, geometry parameters, and a full-spectrum integral to compare with the closed form.</p>",
+  "creators": [{ "name": "Hosseini, S. Aria" }],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "thermal conductivity",
+    "phonons",
+    "mean free path",
+    "Boltzmann transport equation",
+    "nanostructures",
+    "effective medium theory"
+  ],
+  "related_identifiers": [
+    { "identifier": "10.48550/arXiv.2105.10613", "relation": "references", "resource_type": "publication-article" },
+    { "identifier": "10.48550/arXiv.2203.13279", "relation": "references", "resource_type": "publication-article" },
+    { "identifier": "10.1063/5.0149792", "relation": "references", "resource_type": "publication-article" }
+  ]
+}
