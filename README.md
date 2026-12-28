@@ -1,136 +1,194 @@
-# Universal-Effective-Medium-Theory
+# Universal Effective Medium Theory
 
-<div align="justify">
- 
-The ability to tune phonon transport through nanoscale engineering holds promises for thermal management and energy conversion applications. At the nanoscale, phonon-mediated thermal transport significantly deviates from the bulk diffusive scheme. Therefore, predicting thermal conductivity in the non-diffusive regime requires models, such as the Boltzmann transport equation (BTE), that capture phonons' size effects. Although the BTE is robust and has been well validated against several key experiments, its applicability is computationally expensive. Thus, several analytical models have been put forward to estimate the effective thermal conductivity in low length scales. These methods are mostly based on simplified material descriptions such as gray-medium approximation; Assuming mean-free-path (MFP) independent population of phonons leads to an inaccurate description of phonons' behavior in nanostructured materials. To fill this gap, we developed the reduced-order closed-form ''Ballistic Correction Model'' (BCM) that takes into account the whole spectrum of MFP distribution and describes the reduction in thermal conductivity due to the size effects with effective Knudsen number. We used the BCM model to compute the thermal conductivity of thin films, nanowires, and bulk materials with nanoscale porosity. We validate our approach, against BTE-informed simulations, obtaining excellent agreement. Providing a simple yet accurate estimation of thermal transport in thin films, our work sets out to accelerate the discovery of materials for energy-conversion and thermal-management applications.
-  
- </div>
- 
-- [Theory](#Theory)
-- [Model Validation](#Model-Validation)
-- [Phonon Bandpass Filtering in Bulk Alloys with Nanoscale Porosity](#Phonon-Bandpass-Filtering-in-Bulk-Alloys-with-Nanoscale-Porosity)
-- [Characteristic MFP of Alloys](#Characteristic-MFP-of-Alloys)
-- [Lattice Thermal Conductivity](#Lattice-Thermal-Conductivity)
-- [Tables of the Lattice Thermal Conductivity Charractristic MFP in Dielectrics and Diffusive Suppression for Pores with Different Shapes and Porosity](#Tables-of-the-Lattice-Thermal-Conductivity-Charractristic-MFP-in-Dielectrics-and-Diffusive-Suppression-for-Pores-with-Different-Shapes-and-Porosity)
+Data and code for the **Ballistic Correction Model (BCM)**, a closed-form estimate of lattice thermal conductivity in nanostructured dielectrics: porous materials, thin films and nanowires.
 
+At the nanoscale, phonons with long mean free paths (MFPs) stop diffusing, and Fourier's law overestimates heat flow. The Boltzmann transport equation (BTE) captures this but is expensive to solve. The BCM keeps the full spread of phonon MFPs, unlike gray models, and reduces the problem to one Knudsen number.
 
-# Theory
+- [Quick start](#quick-start)
+- [Theory](#theory)
+- [Geometry parameters](#geometry-parameters)
+- [When to use the closed form](#when-to-use-the-closed-form)
+- [Data in this repository](#data-in-this-repository)
+- [Figures](#figures)
+- [References](#references)
+- [License](#license)
 
- <p>
-To begin, we lay out the theoretical basis for the Ballistic Correction Model (BCM). The starting point of the BCM model is to approximate the normalized cumulative thermal conductivity as 
-<p align="center">
-<img src="https://latex.codecogs.com/png.latex?%5Cdpi%7B100%7D%20%5Calpha%28%5CLambda%29%20%3D%20%5Cfrac%7B1%7D%7B%5Ckappa_%7B%5Cmathrm%7BBULK%7D%7D%7D%5Cint_0%5E%5CLambda%20K%28%5CLambda%27%29%20d%5CLambda%27%5Capprox%20%5Cleft%5B1&plus;%5Cfrac%7B%5CLambda_0%7D%7B%5CLambda%7D%5Cright%5D%5E%7B-1%7D" align="center" alt="drawing">
-</p>
-and 
-<p align="center">
-<img src="https://latex.codecogs.com/png.latex?%5Cdpi%7B100%7D%20S%28%5CLambda%29%5Capprox%20S%280%29%5Cleft%5B1&plus;%5CLambda/L_w%20%5Cright%5D%5E%7B-1%7D" align="center" alt="drawing">
-</p>
+## Quick start
 
-These logistic function approximations (on a log scale abscissa) hold for most of materials and simple geometries. Here, λ<sub>o</sub> is the characteristic MFP showing the medium MFP of phonon distribution, L<sub>w</sub>_w is the average phonon line-of-sight to the geometric centers and S(0) is the macroscopic suppression function equal to S(0) = κ<sub>f</sub>/κ<sub>b</sub>, where κ<sub>f</sub> is the Fourier's prediction of the effective thermal conductivity. The BCM model predicts:
-<p align="center">
-<img src="https://latex.codecogs.com/png.latex?%5Cdpi%7B100%7D%20%5Ckappa_%7B%5Cmathrm%7BFILM%7D%7D%20%3D%20%5Ckappa_%7B%5Cmathrm%7BBULK%7D%7D%5CXi%28Kn%29" align="center" alt="drawing">
-</p>
-where the correction term, Ξ, that accounts for truncation of long MFP phonons, is given by
-<p align="center">
-<img src="https://latex.codecogs.com/png.latex?%5Cdpi%7B100%7D%20%5CXi%20%28Kn%29%20%3D%20%5Cleft%5B%5Cfrac%7B1%20&plus;%20Kn%20%5Cleft%28%20%5Cln%28Kn%29%20-%201%20%5Cright%29%7D%7B%5Cleft%20%28%20Kn%20-%201%20%5Cright%29%5E2%7D%20%5Cright%5D" align="center" alt="drawing">
-</p>
-with the Knudsen number Kn=λ<sub>o</sub>/L<sub>w</sub>. For Kn = 1, we have κ<sub>FILM</sub> = 1/2κ<sub>BULK</sub>. For Kn → 0, Ξ → 1, recovering the diffusive regime. For large Kn, i.e., in the ballistic regime, Ξ ≈ Ln(Kn)/Kn.
-</p>
-<p align="center">
-<img src="Kn.png" align="center" alt="drawing" width="700px"> 
-</p>
+```bash
+git clone https://github.com/ariahosseini/Universal-Effective-Medium-Theory.git
+cd Universal-Effective-Medium-Theory
+pip install -e .
+```
 
-# Model Validation
+```python
+import bcm
 
-The Boltzmann transport equation (BTE) is a robust mathematical tool to conceive thermal conductivity in the (non)diffusive regime. Thus we validated the BCM model against a set of simulations performed using the BTE solver AlmaBTE.~\cite{carrete2017almabte} The development and validation of AlmaBTE with experimental data have been established in the literature through a series of publications over the last years. The phonon dispersions and the scattering rates were computed on at least a 30 by 30 by 30 points Brillouin zone mesh sampling; the second and third-order interatomic force constants for bulk materials, computed with density functional theory and using the virtual crystal approximation, are obtained from the AlmaBTE materials database.
+nm = 1e-9
+pores = bcm.aligned_pores("circle", porosity=0.25, L=100 * nm)
 
-<p align="center">
-<img src="Validation/kappa.png" align="center" alt="drawing" width="700px"> 
-</p> 
+for r in bcm.compare("Si0.8Ge0.2", 300, pores):
+    print(r.method, round(r.kappa, 2), "W/(m K)")
+# closed form 1.27 W/(m K)
+# full spectrum 1.56 W/(m K)
+```
 
-<p align="center">
-<img src="Validation/kappa_predic_alloys.png" align="center" alt="drawing" width="700px"> 
-</p> 
+Lengths are in metres, temperatures in K and conductivities in W/(m K). Each result names the method and the source of the bulk conductivity. More cases are in [`examples/quickstart.py`](examples/quickstart.py).
 
-<p align="center">
-<img src="Validation/kappa_predic.png" align="center" alt="drawing" width="700px"> 
-</p> 
+The `bcm` package is an independent implementation of the model, added in December 2026.
 
-<p align="center">
-<img src="Validation/kappa_predic_crossplane.png" align="center" alt="drawing" width="700px"> 
-</p> 
+## Theory
 
-# Phonon Bandpass Filtering in Bulk Alloys with Nanoscale Porosity
+The effective conductivity integrates the bulk MFP spectrum $K(\Lambda)$ against a suppression function $S(\Lambda)$ set by the geometry:
 
-The lattice thermal conductivity of alloys is generally determined by a combination of phonon-phonon Umklapp and mass disorder scatterings. The three-phonon scattering processes strongly rely on stiffness matrix and anharmonic bonding, while the mass disorder relies on the difference in the atomic mass of compounds. The mass mismatch strongly scatters phonons with short wavelengths near the Brillouin zone edge with negligible detriment to phonons with long wavelengths near the center of the Brillouin zone. The additive nanoscale porosity limits propagation of long-MFP phonons near the Brillouin zone center, thus, alloys with nanoscale porosity imprint ultra-low thermal conductivity and suppressed phonons distribution across the frequency spectrum. Thus, the central strategy behind the phonon's band-pass filtering is to selectively scatter phonons within specific frequency ranges. Following figures show band-pass filtering through additive point defect alloys and nanoscale porosity in AlAs from first-principles calculations. High-frequency low-wavelength optical phonons are completely filtered out and the acoustic phonons (except for the ones near the Brillouin zone center) are strongly suppressed due to mass-disorder scattering. The reduction in thermal conductivity exceeds 90%. More than 70% reduction in lattice thermal conductivity through filtering long-MFP short-wavelength phonons is observed. As aforementioned, long-wavelength phonons do not see the pores in bulk AlAs with ϕ = 0.25 and L = 100 nm. Phonons across the whole frequency spectrum are strongly suppressed leading to about 97% reduction in thermal conductivity in the alloys with nanoscale porosity. Such an extreme reduction in thermal conductivity is due to the interplay between phonon-boundary and phonon mass mismatch scatterings. 
+```math
+\kappa_{\rm eff} = \int_0^\infty K(\Lambda)\,S(\Lambda)\,d\Lambda
+```
 
-Bulk AlAs at 500K
-<p align="center">
-<img src="Bandpass/Fig-00-bulk-AlAs-500K-L-100nm.png" align="center" alt="drawing" width="700px"> 
-</p> 
-Bulk AlAs with ϕ = 0.25 and L = 100 nm at 500K
-<p align="center">
-<img src="Bandpass/Fig-01-NP-AlAs-500K-L-100nm-025.png" align="center" alt="drawing" width="700px"> 
-</p> 
-Bulk Al<sub>0.8</sub>In<sub>0.2</sub>As at 500K
-<p align="center">
-<img src="Bandpass/Fig-02-bulk-Al08In02As-500K-L-100nm.png" align="center" alt="drawing" width="700px"> 
-</p> 
-Bulk Al<sub>0.8</sub>In<sub>0.2</sub>As with ϕ = 0.25 and L = 100 nm at 500K
-<p align="center">
-<img src="Bandpass/Fig-03-NP-Al08In02As-500K-L-100nm-025.png" align="center" alt="drawing" width="700px"> 
-</p> 
+The BCM approximates both with logistic functions. The normalized cumulative bulk conductivity is
 
-# Characteristic MFP of Alloys
+```math
+\alpha(\Lambda) = \frac{1}{\kappa_{\rm bulk}}\int_0^\Lambda K(\Lambda')\,d\Lambda' \approx \frac{1}{1 + \Lambda_0/\Lambda}
+```
 
-The characteristic MFP and bulk thermal conductivity of wide sweep of IV and III-V dielectrics at different temperatures.
+and the suppression function is
 
-AlGaAs alloys
-<p align="center">
-<img src="Characteristic-MFP/AlGaAs.png" align="center" alt="drawing" width="700px"> 
-</p> 
-AlGaN alloys
-<p align="center">
-<img src="Characteristic-MFP/AlGaN.png" align="center" alt="drawing" width="700px"> 
-</p> 
-AlInAs alloys
-<p align="center">
-<img src="Characteristic-MFP/AlInAs.png" align="center" alt="drawing" width="700px"> 
-</p> 
-GeSn alloys
-<p align="center">
-<img src="Characteristic-MFP/GeSn.png" align="center" alt="drawing" width="700px"> 
-</p> 
-InGaP alloys
-<p align="center">
-<img src="Characteristic-MFP/InGaP.png" align="center" alt="drawing" width="700px"> 
-</p> 
-SiGe alloys
-<p align="center">
-<img src="Characteristic-MFP/SiGe.png" align="center" alt="drawing" width="700px"> 
-</p> 
-SiSn alloys
-<p align="center">
-<img src="Characteristic-MFP/SiSn.png" align="center" alt="drawing" width="700px"> 
-</p> 
+```math
+S(\Lambda) \approx \frac{S(0)}{1 + \Lambda/L_c}
+```
 
-# Lattice Thermal Conductivity
+The integral then has a closed form:
 
-The lattice thermal conductvity and phonon scattering in Group III-V 
+```math
+\kappa_{\rm eff} = \kappa_{\rm bulk}\,S(0)\,\Xi({\rm Kn}), \qquad \Xi({\rm Kn}) = \frac{1 + {\rm Kn}\,(\ln {\rm Kn} - 1)}{({\rm Kn}-1)^2}, \qquad {\rm Kn} = \frac{\Lambda_0}{L_c}
+```
 
-<p align="center">
-<img src="Bulk-Thermal-Conductivity/Picture1.png" align="center" alt="drawing" width="1100px"> 
-</p> 
+| Symbol | Meaning |
+|---|---|
+| $\Lambda_0$ | Characteristic MFP of the bulk material, from the logistic fit |
+| $L_c$ | Geometric length, also written $L_w$ |
+| $S(0)$ | $\kappa_{\rm Fourier}/\kappa_{\rm bulk}$. It is 1 for non-porous films and wires, and below 1 for porous materials |
 
-The lattice thermal conductvity and phonon scattering in Group-IV 
+Limits: $\Xi \to 1$ as Kn → 0 (diffusive), $\Xi(1) = 1/2$, and $\Xi \approx \ln({\rm Kn})/{\rm Kn}$ for large Kn (ballistic).
 
-<p align="center">
-<img src="Bulk-Thermal-Conductivity/Picture2.png" align="center" alt="drawing" width="700px"> 
-</p> 
+<p align="center"><img src="Kn.png" alt="Ballistic correction term against Knudsen number" width="500"></p>
 
-# Tables of the Lattice Thermal Conductivity Charractristic MFP in Dielectrics and Diffusive Suppression for Pores with Different Shapes and Porosity
+The docstrings cite the source equation of each function.
 
-<p align="center">
-<img src="Table.png" align="center" alt="drawing" width="700px"> 
-</p> 
+## Geometry parameters
 
+| Geometry | Function | $L_c$ | $S(0)$ |
+|---|---|---|---|
+| Film, heat along it | `film_in_plane(L)` | 2.33 L | 1 |
+| Film, heat across it | `film_cross_plane(L)` | 0.70 L | 1 |
+| Circular wire | `circular_wire(D)` | D | 1 |
+| Square wire | `square_wire(L)` | 1.15 L | 1 |
+| Aligned pores, periodicity L | `aligned_pores(shape, porosity, L)` | [table](src/bcm/data/published_table1_pores.csv) × L | [table](src/bcm/data/published_table1_pores.csv) |
+| Several at once | `combine(a, b)` | $1/L_c = \sum 1/L_i$ | that of the pores |
+
+The pore table covers six shapes at porosities from 0.05 to 0.50. The package accepts only tabulated porosities and does not interpolate.
+
+## When to use the closed form
+
+`bcm.compare` returns the closed form next to a direct integral over the raw almaBTE spectrum with the same $S(\Lambda)$. The gap between them is the error of fitting the bulk spectrum with one parameter. It is not a comparison with a full BTE solution.
+
+<p align="center"><img src="docs/figures/closed_form_vs_spectrum.png" alt="Closed form and full spectrum for GaAs, Si and Si0.8Ge0.2 at 300 K" width="850"></p>
+
+Range of that error over every temperature and composition here:
+
+| System | $L_c$ = 10 nm | 100 nm | 1 µm |
+|---|---|---|---|
+| GaAs | +4 to +16% | 0 to +1% | -1 to 0% |
+| InAs | -5 to -2% | -3 to 0% | 0 to +1% |
+| Si | -15 to -4% | -22 to -1% | -3 to +9% |
+| Ge | -9 to -6% | -11 to 0% | +4 to +6% |
+| AlN | +14 to +79% | -3 to +15% | -2 to -1% |
+| GaN | +35 to +69% | 0 to +14% | -5 to -2% |
+| AlGaAs | -50 to -10% | -15 to +2% | -1 to +4% |
+| AlGaN | -49 to -17% | -16 to +3% | +1 to +5% |
+| AlInAs | -51 to -13% | -12 to +3% | 0 to +4% |
+| SiGe | -77 to -51% | -43 to -12% | -4 to +7% |
+| SiSn | -69 to -30% | -30 to +2% | 0 to +6% |
+| GeSn | -73 to -12% | -40 to +4% | -2 to +8% |
+
+All systems are in [`docs/closed_form_error.csv`](docs/closed_form_error.csv).
+
+- **At about 1 µm and above,** the closed form is within 10%.
+- **For alloys at tens of nanometres,** use `method="full spectrum"`. The closed form can be low by half or more.
+- **For very thin films with in-plane heat flow,** the logistic $S(\Lambda)$ itself runs low, in both methods, because the exact suppression function has a logarithmic tail.
+
+## Data in this repository
+
+| Location | Contents |
+|---|---|
+| [`Cumulative-Thermal-Conductivity/`](Cumulative-Thermal-Conductivity) | 442 raw almaBTE curves, 200–800 K, with plots |
+| [`src/bcm/data/bulk_from_raw_curves.csv`](src/bcm/data/bulk_from_raw_curves.csv) | $\Lambda_0$, median MFP and $\kappa_{\rm bulk}$ for each raw curve |
+| [`src/bcm/data/bulk_recovered_from_history.csv`](src/bcm/data/bulk_recovered_from_history.csv) | Tables restored from this repository's history, including InGaP and InP |
+| [`src/bcm/data/published_table1_pores.csv`](src/bcm/data/published_table1_pores.csv) | Pore geometry (reference 1, Table I) |
+| [`src/bcm/data/published_tables2_3_bulk.csv`](src/bcm/data/published_tables2_3_bulk.csv) | Λ₀ and full-BTE conductivity (reference 1, Tables II and III) |
+
+Materials are AlAs, AlN, GaAs, GaN, GaP, Ge, InAs, InP, Si and Sn, and the alloys AlGaAs, AlGaN, AlInAs, GeSn, InGaP, SiGe and SiSn in steps of 0.1.
+
+**There are two sources for $\kappa_{\rm bulk}$.** The package uses the raw almaBTE curves by default, since they also cover the alloys. Pass `kappa_source="table3"` for the full-BTE values, which cover elements and binaries. The two can differ by up to 20%. The ratio $\kappa_{\rm eff}/\kappa_{\rm bulk}$ is the same either way.
+
+[`docs/data-notes.md`](docs/data-notes.md) explains how the tables were made.
+
+To rebuild the derived tables and the figure, and to run the tests:
+
+```bash
+pip install -e ".[dev]"
+python scripts/build_tables.py
+python scripts/plot_closed_form_vs_spectrum.py
+pytest
+```
+
+## Figures
+
+### Validation against the BTE
+
+Porous Si, GaAs and InAs (OpenBTE):
+<p align="center"><img src="Validation/kappa.png" alt="BCM against BTE for porous Si, GaAs and InAs" width="500"></p>
+
+Porous GeSn, AlGaAs and InGaP (OpenBTE):
+<p align="center"><img src="Validation/kappa_predic_alloys.png" alt="BCM against BTE for porous alloys" width="500"></p>
+
+Thin films, in-plane (almaBTE):
+<p align="center"><img src="Validation/kappa_predic.png" alt="BCM against BTE for in-plane films" width="500"></p>
+
+Thin films, cross-plane (almaBTE):
+<p align="center"><img src="Validation/kappa_predic_crossplane.png" alt="BCM against BTE for cross-plane films" width="500"></p>
+
+### Phonon band-pass filtering in porous alloys
+
+Mass disorder in an alloy scatters high-frequency phonons, and pores scatter phonons with long MFPs. Together they suppress heat flow across the spectrum. In Al<sub>0.8</sub>In<sub>0.2</sub>As with porosity 0.25 and periodicity 100 nm at 500 K, the conductivity is about 97% below that of bulk AlAs.
+
+| | Bulk | Porosity 0.25, L = 100 nm |
+|---|---|---|
+| AlAs, 500 K | <img src="Bandpass/Fig-00-bulk-AlAs-500K-L-100nm.png" alt="Mode MFPs in bulk AlAs" width="400"> | <img src="Bandpass/Fig-01-NP-AlAs-500K-L-100nm-025.png" alt="Mode MFPs in porous AlAs" width="400"> |
+| Al<sub>0.8</sub>In<sub>0.2</sub>As, 500 K | <img src="Bandpass/Fig-02-bulk-Al08In02As-500K-L-100nm.png" alt="Mode MFPs in bulk Al0.8In0.2As" width="400"> | <img src="Bandpass/Fig-03-NP-Al08In02As-500K-L-100nm-025.png" alt="Mode MFPs in porous Al0.8In0.2As" width="400"> |
+
+### Bulk conductivity and phonon lifetimes
+
+Group III–V:
+<p align="center"><img src="Bulk-Thermal-Conductivity/Picture1.png" alt="Bulk conductivity and phonon lifetimes, group III-V" width="850"></p>
+
+Group IV:
+<p align="center"><img src="Bulk-Thermal-Conductivity/Picture2.png" alt="Bulk conductivity and phonon lifetimes, group IV" width="850"></p>
+
+Lifetimes for each material are in [`Phonon-Lifetime/`](Phonon-Lifetime).
+
+### Characteristic MFP of alloys
+
+[AlGaAs](Characteristic-MFP/AlGaAs.png) · [AlGaN](Characteristic-MFP/AlGaN.png) · [AlInAs](Characteristic-MFP/AlInAs.png) · [GeSn](Characteristic-MFP/GeSn.png) · [InGaP](Characteristic-MFP/InGaP.png) · [SiGe](Characteristic-MFP/SiGe.png) · [SiSn](Characteristic-MFP/SiSn.png)
+
+## References
+
+1. S. A. Hosseini, S. Khanniche, P. A. Greaney, G. Romano. *Universal effective medium theory to predict the thermal conductivity in nanostructured materials.* Int. J. Heat Mass Transf. **183**, 122040 (2022). [arXiv:2105.10613](https://arxiv.org/abs/2105.10613). Derives the BCM and gives Tables I–III.
+2. S. A. Hosseini, S. Khanniche, G. J. Snyder, S. Huberman, P. A. Greaney, G. Romano. *Mode- and space-resolved thermal transport of alloy nanostructures.* Int. J. Heat Mass Transf. **195**, 123191 (2022). [arXiv:2203.13279](https://arxiv.org/abs/2203.13279). Extends it to porous alloys.
+3. S. A. Hosseini, A. Greaney, G. Romano. *Reduced-order model to predict thermal conductivity of dimensionally confined materials.* Appl. Phys. Lett. **122**, 262202 (2023). [doi:10.1063/5.0149792](https://doi.org/10.1063/5.0149792). Covers films, porous films and wires.
+
+The bulk data were computed with [almaBTE](https://arxiv.org/abs/1704.04142). If you use this repository, please cite the paper that matches your use; [`CITATION.cff`](CITATION.cff) has the details.
+
+## License
+
+[MIT](LICENSE), for the code and the data.

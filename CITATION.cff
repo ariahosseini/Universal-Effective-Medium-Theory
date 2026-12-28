@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "Please cite the paper that matches your use of this repository."
+title: "Universal Effective Medium Theory"
+type: software
+authors:
+  - family-names: Hosseini
+    given-names: S. Aria
+license: MIT
+repository-code: "https://github.com/ariahosseini/Universal-Effective-Medium-Theory"
+preferred-citation:
+  type: article
+  title: "Universal effective medium theory to predict the thermal conductivity in nanostructured materials"
+  authors:
+    - {family-names: Hosseini, given-names: S. Aria}
+    - {family-names: Khanniche, given-names: Sarah}
+    - {family-names: Greaney, given-names: P. Alex}
+    - {family-names: Romano, given-names: Giuseppe}
+  journal: "International Journal of Heat and Mass Transfer"
+  volume: 183
+  start: 122040
+  year: 2022
+references:
+  - type: article
+    title: "Mode- and space-resolved thermal transport of alloy nanostructures"
+    authors:
+      - {family-names: Hosseini, given-names: S. Aria}
+      - {family-names: Khanniche, given-names: Sarah}
+      - {family-names: Snyder, given-names: G. Jeffrey}
+      - {family-names: Huberman, given-names: Samuel}
+      - {family-names: Greaney, given-names: P. Alex}
+      - {family-names: Romano, given-names: Giuseppe}
+    journal: "International Journal of Heat and Mass Transfer"
+    volume: 195
+    start: 123191
+    year: 2022
+  - type: article
+    title: "Reduced-order model to predict thermal conductivity of dimensionally confined materials"
+    authors:
+      - {family-names: Hosseini, given-names: S. Aria}
+      - {family-names: Greaney, given-names: Alex}
+      - {family-names: Romano, given-names: Giuseppe}
+    journal: "Applied Physics Letters"
+    volume: 122
+    start: 262202
+    year: 2023
+    doi: 10.1063/5.0149792
