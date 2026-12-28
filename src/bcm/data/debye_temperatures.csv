@@ -1,0 +1,11 @@
+material,theta_K,basis
+Si,498,Toher 2014 Table I: 395 K acoustic x 2^(1/3)
+Ge,296,Toher 2014 Table I: 235 K acoustic x 2^(1/3)
+AlAs,340,Toher 2014 Table I: 270 K acoustic x 2^(1/3)
+GaAs,277,Toher 2014 Table I: 220 K acoustic x 2^(1/3)
+InAs,208,Toher 2014 Table I: 165 K acoustic x 2^(1/3)
+GaP,346,Toher 2014 Table I: 275 K acoustic x 2^(1/3)
+InP,277,Toher 2014 Table I: 220 K acoustic x 2^(1/3)
+GaN,619,Toher 2014 Table III: 390 K acoustic x 4^(1/3)
+AlN,984,Toher 2014 Table III: 620 K acoustic x 4^(1/3)
+Sn,230,alpha-Sn: Debye fit to 19.5 J/(mol K) at 100 K in arXiv:2003.00437 Table II

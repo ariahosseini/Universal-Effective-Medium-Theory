@@ -16,6 +16,7 @@ from importlib.metadata import version
 
 from .bulk import BulkProperties, MFPCurve, bulk_properties, fit_lambda0, load_curve
 from .core import dxi, suppression, xi, xi_spectrum, xi_two_lengths
+from .crystal import lambda0_crystal
 from .geometry import (
     Geometry,
     aligned_pores,
@@ -44,6 +45,7 @@ __all__ = [
     "film_in_plane",
     "fit_lambda0",
     "kappa_eff",
+    "lambda0_crystal",
     "load_curve",
     "square_wire",
     "suppression",
