@@ -75,6 +75,18 @@ Limits: $\Xi \to 1$ as Kn → 0 (diffusive), $\Xi(1) = 1/2$, and $\Xi \approx \l
 
 The docstrings cite the source equation of each function.
 
+### Λ₀ at other temperatures
+
+For pure crystals, Λ₀ at one temperature gives Λ₀ at others through kinetic theory, with C the Debye heat capacity:
+
+```math
+\Lambda_0(T) = \Lambda_0(T_{\rm ref})\,\frac{\kappa_{\rm bulk}(T)\,/\,C(T)}{\kappa_{\rm bulk}(T_{\rm ref})\,/\,C(T_{\rm ref})}
+```
+
+<p align="center"><img src="docs/figures/lambda0_crystals.png" alt="Lambda_0 from the rule and from the fits, ten crystals, 200 to 800 K" width="850"></p>
+
+The function is `bcm.lambda0_crystal`. It matches the fits to 8% typically and to a factor of 1.31 at worst (Si at 200 K). It does not apply to alloys. [`docs/lambda0-temperature.md`](docs/lambda0-temperature.md) has the reasoning and the test.
+
 ## Geometry parameters
 
 | Geometry | Function | $L_c$ | $S(0)$ |
@@ -133,12 +145,13 @@ Materials are AlAs, AlN, GaAs, GaN, GaP, Ge, InAs, InP, Si and Sn, and the alloy
 
 [`docs/data-notes.md`](docs/data-notes.md) explains how the tables were made.
 
-To rebuild the derived tables and the figure, and to run the tests:
+To rebuild the derived tables and the figures, and to run the tests:
 
 ```bash
 pip install -e ".[dev]"
 python scripts/build_tables.py
 python scripts/plot_closed_form_vs_spectrum.py
+python scripts/plot_lambda0_temperature.py
 pytest
 ```
 
