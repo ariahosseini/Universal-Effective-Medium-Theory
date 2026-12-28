@@ -33,6 +33,7 @@ Lengths are in metres, temperatures in K and conductivities in W/(m K).
 
 - The closed form, and a direct integral over the bulk mean-free-path spectrum to check it against.
 - Geometry parameters for films, circular and square wires, and six shapes of aligned pores.
+- `bcm.lambda0_crystal`, which gives Lambda_0 of a pure crystal at other temperatures from its value at one temperature.
 - Bulk data at 200–800 K for AlAs, AlN, GaAs, GaN, GaP, Ge, InAs, InP, Si and Sn, and for the alloys AlGaAs, AlGaN, AlInAs, GeSn, InGaP, SiGe and SiSn.
 - 442 raw almaBTE curves, used by the full-spectrum method. There are none for InGaP, and only one for InP, at 800 K.
 
