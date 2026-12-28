@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: Hosseini
     given-names: S. Aria
+license: MIT
 repository-code: "https://github.com/ariahosseini/Universal-Effective-Medium-Theory"
 preferred-citation:
   type: article

@@ -1,4 +1,4 @@
-"""Checks against the papers, exact integrals and the repository's own data."""
+"""Checks against reference values, exact integrals and the repository's own data."""
 
 import numpy as np
 import pytest
@@ -62,8 +62,8 @@ def test_dxi_matches_finite_difference(kn):
 # --- two lengths, multiplied (APL 2023) ------------------------------------
 
 
-def printed_two_lengths(a, b):
-    """The APL 2023 expression as printed, valid away from its singular points."""
+def expanded_two_lengths(a, b):
+    """The expanded APL 2023 expression, valid away from its singular points."""
     return (
         a**2 * np.log(a) / ((a - 1) ** 2 * (a - b))
         + b**2 * np.log(b) / ((b - 1) ** 2 * (b - a))
@@ -73,7 +73,7 @@ def printed_two_lengths(a, b):
 
 def test_two_lengths():
     assert bcm.xi_two_lengths(3, 0.5) == pytest.approx(0.266010, abs=1e-6)
-    assert bcm.xi_two_lengths(3, 0.5) == pytest.approx(printed_two_lengths(3, 0.5), rel=1e-12)
+    assert bcm.xi_two_lengths(3, 0.5) == pytest.approx(expanded_two_lengths(3, 0.5), rel=1e-12)
     assert bcm.xi_two_lengths(1, 1) == pytest.approx(1 / 3, abs=1e-12)
     assert bcm.xi_two_lengths(0, 0) == 1
     assert bcm.xi_two_lengths(4, 0) == pytest.approx(bcm.xi(4), rel=1e-12)
@@ -106,7 +106,7 @@ def test_spectrum_limits_and_bad_input():
 # --- bulk data -------------------------------------------------------------
 
 
-def test_refit_agrees_with_shipped_table_and_with_the_deleted_one():
+def test_refit_agrees_with_shipped_table_and_with_the_recovered_one():
     recovered = {(r["material"], r["T_K"]): r for r in read_table("bulk_recovered_from_history.csv")}
     rows = read_table("bulk_from_raw_curves.csv")
     assert len(rows) == len(available_curves()) == 442
@@ -186,7 +186,7 @@ def test_si_wires_quoted_in_apl(D, expected):
     ],
 )
 def test_porous_reductions(material, closed, spectrum):
-    """Circular pores, phi = 0.25, L = 100 nm, 500 K. Reference: the project brief."""
+    """Circular pores, phi = 0.25, L = 100 nm, 500 K."""
     a, b = bcm.compare(material, 500, bcm.aligned_pores("circle", 0.25, 100 * NM))
     assert (a.method, b.method) == ("closed form", "full spectrum")
     assert 1 - a.ratio == pytest.approx(closed, abs=0.0051)

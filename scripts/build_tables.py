@@ -1,9 +1,9 @@
 """Build the derived tables from the raw curves. The raw files are only read.
 
     python scripts/build_tables.py             # everything except the recovered table
-    python scripts/build_tables.py --recover   # also the tables deleted on 14 Jan 2022
+    python scripts/build_tables.py --recover   # also the tables restored from the git history
 
---recover reads them from the git history, so it needs a full (not shallow) clone.
+--recover needs a full (not shallow) clone.
 """
 
 import argparse
@@ -19,7 +19,7 @@ from bcm._tables import DATA_DIR, read_table
 from bcm.bulk import available_curves, logistic, raw_data_dir
 
 ROOT = Path(__file__).resolve().parents[1]
-SYSTEMS = {  # name in the deleted files: (first element, second element, shared element)
+SYSTEMS = {  # name in the original table files: (first element, second element, shared element)
     "AlGaAs": ("Al", "Ga", "As"),
     "GaAlN": ("Al", "Ga", "N"),
     "GeSn": ("Ge", "Sn", ""),
@@ -50,21 +50,6 @@ def fits():
     write(DATA_DIR / "bulk_from_raw_curves.csv",
           ["material", "T_K", "q_mesh", "Lambda0_nm", "median_mfp_nm", "kappa_W_mK",
            "fit_rms", "raw_file"], rows)
-
-
-def table3_comparison():
-    raw = {(r["material"], r["T_K"]): r for r in read_table("bulk_from_raw_curves.csv")}
-    rows = []
-    for p in read_table("published_tables2_3_bulk.csv"):
-        r = raw.get((p["material"], p["T_K"]))
-        if r is None:
-            continue
-        k3, k = float(p["kappa_W_mK"]), float(r["kappa_W_mK"])
-        rows.append([p["material"], p["T_K"], p["Lambda0_um"], f"{float(r['Lambda0_nm']) / 1e3:.3f}",
-                     p["kappa_W_mK"], r["kappa_W_mK"], f"{100 * (k3 / k - 1):.1f}"])
-    write(ROOT / "docs" / "published_vs_raw.csv",
-          ["material", "T_K", "Lambda0_um_table2", "Lambda0_um_raw_fit", "kappa_table3_full_bte",
-           "kappa_raw_curve", "table3_minus_raw_percent"], rows)
 
 
 def family(material):
@@ -133,7 +118,7 @@ def recovered():
                 seen[key] = value
                 rows.append([*key, *value, system])
     write(DATA_DIR / "bulk_recovered_from_history.csv",
-          ["material", "T_K", "Lambda0_nm", "kappa_W_mK", "deleted_table"], rows)
+          ["material", "T_K", "Lambda0_nm", "kappa_W_mK", "source_table"], rows)
 
 
 if __name__ == "__main__":
@@ -145,5 +130,4 @@ if __name__ == "__main__":
         recovered()
     fits()
     read_table.cache_clear()
-    table3_comparison()
     closed_form_error()

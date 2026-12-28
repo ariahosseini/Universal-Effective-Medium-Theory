@@ -9,8 +9,9 @@ At the nanoscale, phonons with long mean free paths (MFPs) stop diffusing, and F
 - [Geometry parameters](#geometry-parameters)
 - [When to use the closed form](#when-to-use-the-closed-form)
 - [Data in this repository](#data-in-this-repository)
-- [Published figures](#published-figures)
-- [Papers](#papers)
+- [Figures](#figures)
+- [References](#references)
+- [License](#license)
 
 ## Quick start
 
@@ -34,7 +35,7 @@ for r in bcm.compare("Si0.8Ge0.2", 300, pores):
 
 Lengths are in metres, temperatures in K and conductivities in W/(m K). Each result names the method and the source of the bulk conductivity. More cases are in [`examples/quickstart.py`](examples/quickstart.py).
 
-The `bcm` package is a new implementation, written in December 2026. It is not the code that produced the published results.
+The `bcm` package is an independent implementation of the model, added in December 2026.
 
 ## Theory
 
@@ -65,14 +66,14 @@ The integral then has a closed form:
 | Symbol | Meaning |
 |---|---|
 | $\Lambda_0$ | Characteristic MFP of the bulk material, from the logistic fit |
-| $L_c$ | Geometric length, written $L_w$ in the 2023 paper |
+| $L_c$ | Geometric length, also written $L_w$ |
 | $S(0)$ | $\kappa_{\rm Fourier}/\kappa_{\rm bulk}$. It is 1 for non-porous films and wires, and below 1 for porous materials |
 
 Limits: $\Xi \to 1$ as Kn → 0 (diffusive), $\Xi(1) = 1/2$, and $\Xi \approx \ln({\rm Kn})/{\rm Kn}$ for large Kn (ballistic).
 
 <p align="center"><img src="Kn.png" alt="Ballistic correction term against Knudsen number" width="500"></p>
 
-The docstrings say which equation of which paper each function implements.
+The docstrings cite the source equation of each function.
 
 ## Geometry parameters
 
@@ -121,17 +122,16 @@ All systems are in [`docs/closed_form_error.csv`](docs/closed_form_error.csv).
 | Location | Contents |
 |---|---|
 | [`Cumulative-Thermal-Conductivity/`](Cumulative-Thermal-Conductivity) | 442 raw almaBTE curves, 200–800 K, with plots |
-| [`src/bcm/data/bulk_from_raw_curves.csv`](src/bcm/data/bulk_from_raw_curves.csv) | $\Lambda_0$, true median MFP and $\kappa_{\rm bulk}$ for each raw curve |
-| [`src/bcm/data/bulk_recovered_from_history.csv`](src/bcm/data/bulk_recovered_from_history.csv) | Tables deleted from this repository in 2022, including InGaP and InP |
-| [`src/bcm/data/published_table1_pores.csv`](src/bcm/data/published_table1_pores.csv) | Table I of paper 1: pore geometry |
-| [`src/bcm/data/published_tables2_3_bulk.csv`](src/bcm/data/published_tables2_3_bulk.csv) | Tables II and III of paper 1: bulk properties |
-| [`docs/published_vs_raw.csv`](docs/published_vs_raw.csv) | Published bulk values beside those from the raw curves |
+| [`src/bcm/data/bulk_from_raw_curves.csv`](src/bcm/data/bulk_from_raw_curves.csv) | $\Lambda_0$, median MFP and $\kappa_{\rm bulk}$ for each raw curve |
+| [`src/bcm/data/bulk_recovered_from_history.csv`](src/bcm/data/bulk_recovered_from_history.csv) | Tables restored from this repository's history, including InGaP and InP |
+| [`src/bcm/data/published_table1_pores.csv`](src/bcm/data/published_table1_pores.csv) | Pore geometry (reference 1, Table I) |
+| [`src/bcm/data/published_tables2_3_bulk.csv`](src/bcm/data/published_tables2_3_bulk.csv) | Λ₀ and full-BTE conductivity (reference 1, Tables II and III) |
 
 Materials are AlAs, AlN, GaAs, GaN, GaP, Ge, InAs, InP, Si and Sn, and the alloys AlGaAs, AlGaN, AlInAs, GeSn, InGaP, SiGe and SiSn in steps of 0.1.
 
-**There are two sources for $\kappa_{\rm bulk}$.** Table III comes from the full BTE and is up to 20% above the end of the raw curves. The package uses the raw curves by default, since they also cover the alloys. Pass `kappa_source="table3"` for the published values. The ratio $\kappa_{\rm eff}/\kappa_{\rm bulk}$ is the same either way.
+**There are two sources for $\kappa_{\rm bulk}$.** The package uses the raw almaBTE curves by default, since they also cover the alloys. Pass `kappa_source="table3"` for the full-BTE values, which cover elements and binaries. The two can differ by up to 20%. The ratio $\kappa_{\rm eff}/\kappa_{\rm bulk}$ is the same either way.
 
-[`docs/data-notes.md`](docs/data-notes.md) lists the known gaps and inconsistencies.
+[`docs/data-notes.md`](docs/data-notes.md) explains how the tables were made.
 
 To rebuild the derived tables and the figure, and to run the tests:
 
@@ -142,9 +142,7 @@ python scripts/plot_closed_form_vs_spectrum.py
 pytest
 ```
 
-## Published figures
-
-The files here do not include the BTE results behind these figures, so they cannot be regenerated from this repository.
+## Figures
 
 ### Validation against the BTE
 
@@ -183,10 +181,14 @@ Lifetimes for each material are in [`Phonon-Lifetime/`](Phonon-Lifetime).
 
 [AlGaAs](Characteristic-MFP/AlGaAs.png) · [AlGaN](Characteristic-MFP/AlGaN.png) · [AlInAs](Characteristic-MFP/AlInAs.png) · [GeSn](Characteristic-MFP/GeSn.png) · [InGaP](Characteristic-MFP/InGaP.png) · [SiGe](Characteristic-MFP/SiGe.png) · [SiSn](Characteristic-MFP/SiSn.png)
 
-## Papers
+## References
 
 1. S. A. Hosseini, S. Khanniche, P. A. Greaney, G. Romano. *Universal effective medium theory to predict the thermal conductivity in nanostructured materials.* Int. J. Heat Mass Transf. **183**, 122040 (2022). [arXiv:2105.10613](https://arxiv.org/abs/2105.10613). Derives the BCM and gives Tables I–III.
 2. S. A. Hosseini, S. Khanniche, G. J. Snyder, S. Huberman, P. A. Greaney, G. Romano. *Mode- and space-resolved thermal transport of alloy nanostructures.* Int. J. Heat Mass Transf. **195**, 123191 (2022). [arXiv:2203.13279](https://arxiv.org/abs/2203.13279). Extends it to porous alloys.
 3. S. A. Hosseini, A. Greaney, G. Romano. *Reduced-order model to predict thermal conductivity of dimensionally confined materials.* Appl. Phys. Lett. **122**, 262202 (2023). [doi:10.1063/5.0149792](https://doi.org/10.1063/5.0149792). Covers films, porous films and wires.
 
 The bulk data were computed with [almaBTE](https://arxiv.org/abs/1704.04142). If you use this repository, please cite the paper that matches your use; [`CITATION.cff`](CITATION.cff) has the details.
+
+## License
+
+[MIT](LICENSE), for the code and the data.

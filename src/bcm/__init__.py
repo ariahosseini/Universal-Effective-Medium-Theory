@@ -1,9 +1,8 @@
 """Ballistic Correction Model (BCM) for thermal conductivity in nanostructures.
 
-This is a new implementation of the published model. It is not the code that
-produced the results in the papers.
+An independent implementation of the model.
 
-Papers (cited in the docstrings by the short names on the left):
+References (cited in the docstrings by the short names on the left):
 
 IJHMT 2022a : Hosseini et al., Int. J. Heat Mass Transf. 183, 122040 (arXiv:2105.10613)
 IJHMT 2022b : Hosseini et al., Int. J. Heat Mass Transf. 195, 123191 (arXiv:2203.13279)

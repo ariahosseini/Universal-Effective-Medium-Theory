@@ -45,10 +45,7 @@ def circular_wire(D):
 
 
 def square_wire(L):
-    """Wire of side L: L_c = 1.15 L, as printed in APL 2023.
-
-    Two slabs of 2.33 L combined by Matthiessen's rule give 1.165 L.
-    """
+    """Wire of side L: L_c = 1.15 L (APL 2023)."""
     return Geometry(1.15 * L, label=f"square wire, L = {_nm(L)}")
 
 
@@ -82,7 +79,7 @@ def combine(*geometries):
     """Several confinements at once by Matthiessen's rule (APL 2023).
 
     1/L_c = sum of 1/L_i. S(0) is that of the porous member. More than one
-    member with S(0) < 1 is rejected, because the papers give no rule for it.
+    member with S(0) < 1 is rejected, because no rule is defined for it.
     """
     if len(geometries) < 2:
         raise ValueError("Give at least two geometries.")

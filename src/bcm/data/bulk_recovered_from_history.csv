@@ -1,4 +1,4 @@
-material,T_K,Lambda0_nm,kappa_W_mK,deleted_table
+material,T_K,Lambda0_nm,kappa_W_mK,source_table
 GaAs,200,313.54,67.7317,AlGaAs
 Al0.1Ga0.9As,200,354.91,19.6364,AlGaAs
 Al0.2Ga0.8As,200,390.07,14.7693,AlGaAs

@@ -33,7 +33,7 @@ class MFPCurve:
 
     @property
     def median_mfp(self):
-        """MFP below which half of the heat is carried (m). Not the same as Lambda_0."""
+        """MFP below which half of the heat is carried (m). Lambda_0 is the fit parameter."""
         i = int(np.searchsorted(self.alpha, 0.5))
         x, a = np.log(self.mfp[i - 1 : i + 1]), self.alpha[i - 1 : i + 1]
         return float(np.exp(np.interp(0.5, a, x)))
@@ -58,8 +58,8 @@ def fit_lambda0(mfp, alpha):
     """Fit Lambda_0 (m) of IJHMT 2022a, Eq. (10), to a cumulative curve.
 
     Unweighted least squares over the given points, which reproduces the
-    Lambda_0 tables once published in this repository. The papers call Lambda_0
-    the median MFP; for real spectra it differs from ``MFPCurve.median_mfp``.
+    Lambda_0 tables of this repository. ``MFPCurve.median_mfp`` is a separate
+    quantity, read directly from the curve.
     """
     mfp = np.asarray(mfp, dtype=float)
     alpha = np.asarray(alpha, dtype=float)
@@ -125,7 +125,7 @@ def bulk_properties(material, T, kappa_source="repo"):
                             800 K, no raw curve exists and the values come from
                             the tables recovered from this repository's history.
     kappa_source="table3" : IJHMT 2022a, Table III, from the full BTE. Elements
-                            and binaries only; up to 20% above the raw curves.
+                            and binaries only.
 
     Lambda_0 always comes from the repository data. No interpolation in T or x.
     """

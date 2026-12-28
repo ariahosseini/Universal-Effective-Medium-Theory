@@ -59,8 +59,8 @@ def xi_two_lengths(kn1, kn2):
 
         [Kn1 Xi(Kn1) - Kn2 Xi(Kn2)] / (Kn1 - Kn2).
 
-    The APL paper finds Matthiessen's rule more reliable than this product;
-    use ``geometry.combine`` for that.
+    Matthiessen's rule is the recommended choice (APL 2023); use
+    ``geometry.combine`` for that.
     """
     a, b = np.broadcast_arrays(_as_knudsen(kn1), _as_knudsen(kn2))
     if np.any(np.isinf(a)) or np.any(np.isinf(b)):
