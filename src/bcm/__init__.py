@@ -24,7 +24,9 @@ from .geometry import (
     combine,
     film_cross_plane,
     film_in_plane,
+    grains,
     square_wire,
+    transient_grating,
 )
 from .model import Result, compare, kappa_eff
 from .phonix import (
@@ -54,6 +56,7 @@ __all__ = [
     "film_in_plane",
     "find_phonix",
     "fit_lambda0",
+    "grains",
     "kappa_eff",
     "lambda0_crystal",
     "lambda0_estimate",
@@ -63,6 +66,7 @@ __all__ = [
     "phonix_materials",
     "square_wire",
     "suppression",
+    "transient_grating",
     "xi",
     "xi_spectrum",
     "xi_two_lengths",

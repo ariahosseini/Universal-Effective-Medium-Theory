@@ -102,11 +102,16 @@ Where no MFP spectrum exists, `bcm.lambda0_estimate` gives a rough Λ₀ of a cr
 | Geometry | Function | $L_c$ | $S(0)$ |
 |---|---|---|---|
 | Film, heat along it | `film_in_plane(L)` | 2.33 L | 1 |
+| The same, surfaces of specularity p ¹ | `film_in_plane(L, specularity=p)` | 2.33 L (1+p)/(1−p) | 1 |
 | Film, heat across it | `film_cross_plane(L)` | 0.70 L | 1 |
 | Circular wire | `circular_wire(D)` | D | 1 |
 | Square wire | `square_wire(L)` | 1.15 L | 1 |
 | Aligned pores, periodicity L | `aligned_pores(shape, porosity, L)` | [table](src/bcm/data/published_table1_pores.csv) × L | [table](src/bcm/data/published_table1_pores.csv) |
+| Dense polycrystal, grain size D ¹ | `grains(D)` | 0.86 D | 1 |
+| Transient thermal grating ¹ | `transient_grating(period)` | 0.28 × period | 1 |
 | Several at once | `combine(a, b)` | $1/L_c = \sum 1/L_i$ | that of the pores |
+
+¹ Not in the BCM papers. [`docs/validation.md`](docs/validation.md) has the sources and limits. The grain value was fitted to Si.
 
 The pore table covers six shapes at porosities from 0.05 to 0.50. The package accepts only tabulated porosities and does not interpolate.
 
@@ -184,6 +189,12 @@ bcm.compare("mp-1265", 300, bcm.film_in_plane(100e-9))   # MgO
 These come from an automated high-throughput calculation with a different code, and can differ a lot from the almaBTE values: Λ₀ of GaP is 762 nm there and 214 nm here. The two sets are kept apart. [`docs/phonix.md`](docs/phonix.md) has the comparison, the selection and the accuracy. If you use these data, please cite M. Ohnishi et al., npj Comput. Mater. **12**, 150 (2026).
 
 ## Figures
+
+### Films against measurements and other calculations
+
+Without any adjusted parameter, the closed form is within 9% of all 11 Si membranes measured by [Cuffe et al.](https://arxiv.org/abs/1408.6747), from 15 to 1518 nm. Against the [calculated films](https://arxiv.org/abs/2501.15736) of 5 to 50 nm, it is too high for AlN and GaN, where the full-spectrum method should be used. [`docs/validation.md`](docs/validation.md) has the numbers.
+
+<p align="center"><img src="docs/figures/validation.png" alt="Closed form against measured Si membranes and against calculated GaAs, Si and GaN films" width="900"></p>
 
 ### Validation against the BTE
 
