@@ -15,11 +15,6 @@ Lower rows: phonon lifetimes. The numbers behind them are not in this repository
 Group III–V:
 <p align="center"><img src="Picture1.png" alt="Bulk conductivity and phonon lifetimes, group III-V" width="850"></p>
 
-Two labels in the lower row need correcting:
-
-- **Al<sub>x</sub>Ga<sub>1−x</sub>As:** AlAs and GaAs are swapped. Red is GaAs and grey is AlAs, as in the separate plots of [GaAs](../Phonon-Lifetime/GaAs.png), which ends near 36 meV, and [AlAs](../Phonon-Lifetime/AlAs.png), which ends near 49 meV.
-- **Ga<sub>x</sub>In<sub>1−x</sub>P:** "Ga<sub>0.8</sub>In<sub>0.2</sub>As" should read Ga<sub>0.8</sub>In<sub>0.2</sub>P.
-
 Group IV:
 <p align="center"><img src="Picture2.png" alt="Bulk conductivity and phonon lifetimes, group IV" width="850"></p>
 
