@@ -170,6 +170,7 @@ pip install -e ".[dev]"
 python scripts/build_tables.py
 python scripts/plot_closed_form_vs_spectrum.py
 python scripts/plot_lambda0_temperature.py
+python scripts/plot_films.py
 pytest
 ```
 
@@ -204,11 +205,10 @@ Porous Si, GaAs and InAs (OpenBTE):
 Porous GeSn, AlGaAs and InGaP (OpenBTE):
 <p align="center"><img src="Validation/kappa_predic_alloys.png" alt="BCM against BTE for porous alloys" width="500"></p>
 
-Thin films, in-plane (almaBTE):
-<p align="center"><img src="Validation/kappa_predic.png" alt="BCM against BTE for in-plane films" width="500"></p>
+Thin films of AlAs, GaN and Ge, 10 nm to 10 µm thick, 300 to 800 K (recalculated):
+<p align="center"><img src="docs/figures/films_recalculated.png" alt="Closed form against the exact isotropic film solution, in-plane and cross-plane" width="850"></p>
 
-Thin films, cross-plane (almaBTE):
-<p align="center"><img src="Validation/kappa_predic_crossplane.png" alt="BCM against BTE for cross-plane films" width="500"></p>
+The film points were recalculated in January 2027 from the bulk MFP curves in this repository, with the exact solution of the BTE for a film with isotropic MFPs (reference 3, Eq. 5). They are not the published almaBTE film results. Those plots, and how the two calculations differ, are in [`Validation/`](Validation/README.md).
 
 ### Phonon band-pass filtering in porous alloys
 
