@@ -9,6 +9,7 @@ At the nanoscale, phonons with long mean free paths (MFPs) stop diffusing, and F
 - [Quick start](#quick-start)
 - [Theory](#theory)
 - [Geometry parameters](#geometry-parameters)
+- [Bulk properties](#bulk-properties)
 - [When to use the closed form](#when-to-use-the-closed-form)
 - [Data in this repository](#data-in-this-repository)
 - [Figures](#figures)
@@ -108,14 +109,69 @@ Where no MFP spectrum exists, `bcm.lambda0_estimate` gives a rough Λ₀ of a cr
 | Film, heat across it | `film_cross_plane(L)` | 0.70 L | 1 |
 | Circular wire | `circular_wire(D)` | D | 1 |
 | Square wire | `square_wire(L)` | 1.15 L | 1 |
-| Aligned pores, periodicity L | `aligned_pores(shape, porosity, L)` | [table](src/bcm/data/published_table1_pores.csv) × L | [table](src/bcm/data/published_table1_pores.csv) |
+| Aligned pores, periodicity L | `aligned_pores(shape, porosity, L)` | [table](#pore-geometry) × L | [table](#pore-geometry) |
 | Dense polycrystal, grain size D ¹ | `grains(D)` | 0.86 D | 1 |
 | Transient thermal grating ¹ | `transient_grating(period)` | 0.28 × period | 1 |
 | Several at once | `combine(a, b)` | $1/L_c = \sum 1/L_i$ | that of the pores |
 
 ¹ Not in the BCM papers. [`docs/validation.md`](docs/validation.md) has the sources and limits. The grain value was fitted to Si.
 
-The pore table covers six shapes at porosities from 0.05 to 0.50. The package accepts only tabulated porosities and does not interpolate.
+### Pore geometry
+
+Aligned pores of periodicity L, with heat flowing along x (reference 1, Table I):
+
+<table>
+<tr><th rowspan="2">Porosity</th><th colspan="2">Circle</th><th colspan="2">Square</th><th colspan="2">Triangle</th><th colspan="2">Rectangle, l<sub>x</sub> = 2l<sub>y</sub></th><th colspan="2">Rectangle, l<sub>y</sub> = 2l<sub>x</sub></th><th colspan="2">Rhombus</th></tr>
+<tr><th>L<sub>c</sub>/L</th><th>S(0)</th><th>L<sub>c</sub>/L</th><th>S(0)</th><th>L<sub>c</sub>/L</th><th>S(0)</th><th>L<sub>c</sub>/L</th><th>S(0)</th><th>L<sub>c</sub>/L</th><th>S(0)</th><th>L<sub>c</sub>/L</th><th>S(0)</th></tr>
+<tr><td>0.05</td><td>3.92</td><td>0.90</td><td>3.22</td><td>0.90</td><td>2.74</td><td>0.90</td><td>3.26</td><td>0.92</td><td>3.00</td><td>0.85</td><td>3.48</td><td>0.90</td></tr>
+<tr><td>0.10</td><td>2.64</td><td>0.83</td><td>2.38</td><td>0.80</td><td>2.04</td><td>0.77</td><td>2.34</td><td>0.84</td><td>2.08</td><td>0.73</td><td>2.54</td><td>0.80</td></tr>
+<tr><td>0.15</td><td>2.24</td><td>0.74</td><td>1.86</td><td>0.73</td><td>1.56</td><td>0.69</td><td>1.80</td><td>0.80</td><td>1.68</td><td>0.62</td><td>2.22</td><td>0.70</td></tr>
+<tr><td>0.20</td><td>2.02</td><td>0.66</td><td>1.54</td><td>0.66</td><td>1.66</td><td>0.54</td><td>1.62</td><td>0.72</td><td>1.46</td><td>0.51</td><td>1.74</td><td>0.64</td></tr>
+<tr><td>0.25</td><td>1.82</td><td>0.59</td><td>1.58</td><td>0.56</td><td>1.14</td><td>0.51</td><td>1.48</td><td>0.67</td><td>1.32</td><td>0.41</td><td>1.60</td><td>0.56</td></tr>
+<tr><td>0.30</td><td>1.54</td><td>0.54</td><td>1.36</td><td>0.51</td><td>1.04</td><td>0.42</td><td>1.34</td><td>0.63</td><td>1.10</td><td>0.33</td><td>1.36</td><td>0.49</td></tr>
+<tr><td>0.35</td><td>1.46</td><td>0.48</td><td>1.18</td><td>0.46</td><td>0.90</td><td>0.33</td><td>1.16</td><td>0.59</td><td>1.02</td><td>0.24</td><td>1.22</td><td>0.42</td></tr>
+<tr><td>0.40</td><td>1.40</td><td>0.42</td><td>1.08</td><td>0.41</td><td>0.76</td><td>0.24</td><td>0.98</td><td>0.57</td><td>0.88</td><td>0.17</td><td>1.04</td><td>0.36</td></tr>
+<tr><td>0.45</td><td>1.26</td><td>0.37</td><td>1.02</td><td>0.36</td><td>–</td><td>–</td><td>0.84</td><td>0.54</td><td>0.68</td><td>0.09</td><td>1.00</td><td>0.26</td></tr>
+<tr><td>0.50</td><td>1.18</td><td>0.32</td><td>0.94</td><td>0.31</td><td>–</td><td>–</td><td>0.78</td><td>0.50</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+</table>
+
+The package accepts only these porosities and does not interpolate. The same values are in [`published_table1_pores.csv`](src/bcm/data/published_table1_pores.csv).
+
+## Bulk properties
+
+Elements and binaries. The package has the same Λ₀ with more digits, and the seven alloys in steps of 0.1.
+
+**Characteristic MFP Λ₀, in µm** (reference 1, Table II):
+
+| T (K) | AlAs | AlN | GaAs | GaN | GaP | Ge | InAs | InP | Si | Sn |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 200 | 0.41 | 0.43 | 0.31 | 0.46 | 0.35 | 0.53 | 0.47 | 1.35 | 1.33 | 0.26 |
+| 300 | 0.24 | 0.16 | 0.18 | 0.25 | 0.21 | 0.30 | 0.29 | 0.80 | 0.49 | 0.18 |
+| 400 | 0.17 | 0.10 | 0.13 | 0.18 | 0.16 | 0.21 | 0.21 | 0.58 | 0.29 | 0.13 |
+| 500 | 0.13 | 0.07 | 0.10 | 0.15 | 0.13 | 0.16 | 0.17 | 0.45 | 0.21 | 0.11 |
+| 600 | 0.11 | 0.05 | 0.08 | 0.13 | 0.10 | 0.13 | 0.14 | 0.37 | 0.17 | 0.09 |
+| 700 | 0.09 | 0.04 | 0.07 | 0.11 | 0.09 | 0.11 | 0.12 | 0.32 | 0.14 | 0.08 |
+| 800 | 0.08 | 0.04 | 0.06 | 0.10 | 0.08 | 0.10 | 0.10 | 0.28 | 0.12 | 0.07 |
+
+**Bulk conductivity κ<sub>bulk</sub>, in W/(m K)**, from the full BTE (reference 1, Table III):
+
+| T (K) | AlAs | AlN | GaAs | GaN | GaP | Ge | InAs | InP | Si | Sn |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 200 | 127 | 594 | 71 | 359 | 122 | 90 | 44 | 126 | 287 | 28 |
+| 300 | 81 | 302 | 45 | 250 | 82 | 60 | 28 | 81 | 165 | 19 |
+| 400 | 60 | 203 | 34 | 197 | 62 | 45 | 21 | 60 | 118 | 14 |
+| 500 | 48 | 155 | 27 | 165 | 50 | 37 | 17 | 48 | 93 | 12 |
+| 600 | 40 | 126 | 22 | 142 | 42 | 31 | 14 | 40 | 76 | 10 |
+| 700 | 34 | 106 | 19 | 126 | 36 | 27 | 12 | 34 | 65 | 8 |
+| 800 | 30 | 92 | 17 | 113 | 32 | 24 | 10 | 30 | 57 | 7 |
+
+By default the package takes κ<sub>bulk</sub> from the raw almaBTE curves instead. The values above are up to 20% higher; pass `kappa_source="table3"` to use them.
+
+**Λ₀ of the alloys:**
+
+<p align="center"><img src="docs/figures/alloys_lambda0.png" alt="Lambda_0 of seven alloys against composition, at 200, 300, 500 and 800 K" width="900"></p>
+
+The points at x = 0 and 1 are the pure materials. At 300 K, alloying raises Λ₀ well above both of them in SiGe, and brings it below both in AlInAs. The conductivities are plotted in [`Bulk-Thermal-Conductivity/`](Bulk-Thermal-Conductivity/README.md).
 
 ## When to use the closed form
 
@@ -173,6 +229,7 @@ python scripts/build_tables.py
 python scripts/plot_closed_form_vs_spectrum.py
 python scripts/plot_lambda0_temperature.py
 python scripts/plot_films.py
+python scripts/plot_bulk.py
 pytest
 ```
 
@@ -208,14 +265,11 @@ Thin films of AlAs, GaN and Ge, 10 nm to 10 µm thick, 300 to 800 K (recalculate
 
 The film points were recalculated in January 2027 from the bulk MFP curves in this repository, with the exact solution of the BTE for a film with isotropic MFPs (reference 3, Eq. 5). They are not the published almaBTE film results. Those plots, and how the two calculations differ, are in [`Validation/`](Validation/README.md).
 
-### Characteristic MFP of alloys
-
-[AlGaAs](Characteristic-MFP/AlGaAs.png) · [AlGaN](Characteristic-MFP/AlGaN.png) · [AlInAs](Characteristic-MFP/AlInAs.png) · [GeSn](Characteristic-MFP/GeSn.png) · [InGaP](Characteristic-MFP/InGaP.png) · [SiGe](Characteristic-MFP/SiGe.png) · [SiSn](Characteristic-MFP/SiSn.png)
-
 ### More figures
 
 - [Phonon band-pass filtering in porous alloys](Bandpass/README.md)
-- [Bulk conductivity and phonon lifetimes](Bulk-Thermal-Conductivity/README.md)
+- [Bulk conductivity of the alloys, and phonon lifetimes](Bulk-Thermal-Conductivity/README.md)
+- [Λ₀ of the alloys, original plots with a finer composition step](Characteristic-MFP/README.md)
 
 ## References
 

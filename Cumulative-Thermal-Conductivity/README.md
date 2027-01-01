@@ -12,4 +12,6 @@ Raw almaBTE output (`.kappacumul_MFP`) with a plot of each curve. Do not edit th
 | 2 | Cumulative conductivity | W/(m K) |
 | 3 | Cumulative conductivity / bulk conductivity | – |
 
+**Plots:** red is the almaBTE curve and blue is the logistic fit with its Λ₀.
+
 InGaP has plots only, and InP has one raw curve (800 K) with a plot at 300 K.
