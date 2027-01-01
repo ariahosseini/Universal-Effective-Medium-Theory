@@ -34,7 +34,7 @@ The [tutorial notebook](https://colab.research.google.com/github/ariahosseini/Un
 ## What is included
 
 - The closed form, and a direct integral over the bulk mean-free-path spectrum to check it against.
-- Geometry parameters for films, circular and square wires, grains, transient gratings, and six shapes of aligned pores.
+- Geometry parameters for films with diffuse or partly specular surfaces, circular and square wires, grains, transient gratings, and six shapes of aligned pores.
 - `bcm.lambda0_crystal`, which gives Lambda_0 of a pure crystal at other temperatures from its value at one temperature.
 - Bulk data at 200–800 K for AlAs, AlN, GaAs, GaN, GaP, Ge, InAs, InP, Si and Sn, and for the alloys AlGaAs, AlGaN, AlInAs, GeSn, InGaP, SiGe and SiSn.
 - Lambda_0, conductivity and the mean-free-path spectrum of 6,490 more crystals at 300 K, from the [Phonix database](https://arxiv.org/abs/2504.21245). Look them up with `bcm.find_phonix("Bi2Te3")`.
