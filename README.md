@@ -210,28 +210,14 @@ Thin films, in-plane (almaBTE):
 Thin films, cross-plane (almaBTE):
 <p align="center"><img src="Validation/kappa_predic_crossplane.png" alt="BCM against BTE for cross-plane films" width="500"></p>
 
-### Phonon band-pass filtering in porous alloys
-
-Mass disorder in an alloy scatters high-frequency phonons, and pores scatter phonons with long MFPs. Together they suppress heat flow across the spectrum. In Al<sub>0.8</sub>In<sub>0.2</sub>As with porosity 0.25 and periodicity 100 nm at 500 K, the conductivity is about 97% below that of bulk AlAs.
-
-| | Bulk | Porosity 0.25, L = 100 nm |
-|---|---|---|
-| AlAs, 500 K | <img src="Bandpass/Fig-00-bulk-AlAs-500K-L-100nm.png" alt="Mode MFPs in bulk AlAs" width="400"> | <img src="Bandpass/Fig-01-NP-AlAs-500K-L-100nm-025.png" alt="Mode MFPs in porous AlAs" width="400"> |
-| Al<sub>0.8</sub>In<sub>0.2</sub>As, 500 K | <img src="Bandpass/Fig-02-bulk-Al08In02As-500K-L-100nm.png" alt="Mode MFPs in bulk Al0.8In0.2As" width="400"> | <img src="Bandpass/Fig-03-NP-Al08In02As-500K-L-100nm-025.png" alt="Mode MFPs in porous Al0.8In0.2As" width="400"> |
-
-### Bulk conductivity and phonon lifetimes
-
-Group III–V:
-<p align="center"><img src="Bulk-Thermal-Conductivity/Picture1.png" alt="Bulk conductivity and phonon lifetimes, group III-V" width="850"></p>
-
-Group IV:
-<p align="center"><img src="Bulk-Thermal-Conductivity/Picture2.png" alt="Bulk conductivity and phonon lifetimes, group IV" width="850"></p>
-
-Lifetimes for each material are in [`Phonon-Lifetime/`](Phonon-Lifetime).
-
 ### Characteristic MFP of alloys
 
 [AlGaAs](Characteristic-MFP/AlGaAs.png) · [AlGaN](Characteristic-MFP/AlGaN.png) · [AlInAs](Characteristic-MFP/AlInAs.png) · [GeSn](Characteristic-MFP/GeSn.png) · [InGaP](Characteristic-MFP/InGaP.png) · [SiGe](Characteristic-MFP/SiGe.png) · [SiSn](Characteristic-MFP/SiSn.png)
+
+### More figures
+
+- [Phonon band-pass filtering in porous alloys](Bandpass/README.md)
+- [Bulk conductivity and phonon lifetimes](Bulk-Thermal-Conductivity/README.md)
 
 ## References
 
