@@ -21,6 +21,7 @@ jobs:
       - run: ruff check .
       - run: pytest
       - run: python examples/quickstart.py
+      - run: jupyter execute examples/tutorial.ipynb
   package:
     runs-on: ubuntu-latest
     steps:
