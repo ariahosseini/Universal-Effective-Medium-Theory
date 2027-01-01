@@ -27,6 +27,14 @@ from .geometry import (
     square_wire,
 )
 from .model import Result, compare, kappa_eff
+from .phonix import (
+    PhonixMaterial,
+    find_phonix,
+    lambda0_estimate,
+    phonix_curve,
+    phonix_material,
+    phonix_materials,
+)
 
 __version__ = version("ballistic-correction-model")
 
@@ -34,6 +42,7 @@ __all__ = [
     "BulkProperties",
     "Geometry",
     "MFPCurve",
+    "PhonixMaterial",
     "Result",
     "aligned_pores",
     "bulk_properties",
@@ -43,10 +52,15 @@ __all__ = [
     "dxi",
     "film_cross_plane",
     "film_in_plane",
+    "find_phonix",
     "fit_lambda0",
     "kappa_eff",
     "lambda0_crystal",
+    "lambda0_estimate",
     "load_curve",
+    "phonix_curve",
+    "phonix_material",
+    "phonix_materials",
     "square_wire",
     "suppression",
     "xi",

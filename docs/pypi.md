@@ -35,6 +35,8 @@ Lengths are in metres, temperatures in K and conductivities in W/(m K).
 - Geometry parameters for films, circular and square wires, and six shapes of aligned pores.
 - `bcm.lambda0_crystal`, which gives Lambda_0 of a pure crystal at other temperatures from its value at one temperature.
 - Bulk data at 200–800 K for AlAs, AlN, GaAs, GaN, GaP, Ge, InAs, InP, Si and Sn, and for the alloys AlGaAs, AlGaN, AlInAs, GeSn, InGaP, SiGe and SiSn.
+- Lambda_0, conductivity and the mean-free-path spectrum of 6,490 more crystals at 300 K, from the [Phonix database](https://arxiv.org/abs/2504.21245). Look them up with `bcm.find_phonix("Bi2Te3")`.
+- `bcm.lambda0_estimate`, a rough Lambda_0 of a crystal from its conductivity and unit cell.
 - 442 raw almaBTE curves, used by the full-spectrum method. There are none for InGaP, and only one for InP, at 800 K.
 
 The closed form is within 10% of the full-spectrum integral at L_c of about 1 µm and above. For alloys at tens of nanometres it can be low by half or more, so use `method="full spectrum"` there.

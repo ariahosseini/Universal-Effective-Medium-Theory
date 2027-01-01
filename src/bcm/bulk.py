@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import least_squares
 
+from . import phonix
 from ._tables import read_table
 
 RAW_FOLDER = "Cumulative-Thermal-Conductivity"
@@ -17,7 +18,7 @@ _NAME = re.compile(r"(?P<material>[^_]+)_(?P<mesh>\d+_\d+_\d+)_1,0,0_(?P<T>\d+)K
 
 @dataclass(frozen=True)
 class MFPCurve:
-    """One raw almaBTE cumulative curve along [100]."""
+    """One cumulative curve: raw almaBTE data along [100], or a Phonix compound."""
 
     material: str
     T: int
@@ -35,6 +36,8 @@ class MFPCurve:
     def median_mfp(self):
         """MFP below which half of the heat is carried (m). Lambda_0 is the fit parameter."""
         i = int(np.searchsorted(self.alpha, 0.5))
+        if i == 0:
+            raise ValueError(f"Over half of kappa of {self.material} lies below the first MFP point.")
         x, a = np.log(self.mfp[i - 1 : i + 1]), self.alpha[i - 1 : i + 1]
         return float(np.exp(np.interp(0.5, a, x)))
 
@@ -111,13 +114,26 @@ def available_curves():
 
 
 def load_curve(material, T):
-    """Read the raw curve of a material, named as in the files, e.g. 'Si0.8Ge0.2'."""
+    """Read the raw curve of a material, named as in the files, e.g. 'Si0.8Ge0.2'.
+
+    A name such as 'mp-2534' gives the Phonix curve, which exists at 300 K only.
+    """
+    if material.startswith("mp-"):
+        kappa = _phonix(material, T).kappa
+        mfp, alpha = phonix.phonix_curve(material)
+        return MFPCurve(material, int(T), "not listed", mfp, kappa * alpha, alpha, phonix.CURVES)
     try:
         path, mesh = _index(raw_data_dir())[(material, T)]
     except KeyError:
         raise KeyError(f"The repository has no raw curve for {material} at {T} K.") from None
     mfp, kappa, alpha = np.loadtxt(path, delimiter=",", skiprows=1, unpack=True)
     return MFPCurve(material, int(T), mesh, mfp, kappa, alpha, path)
+
+
+def _phonix(material, T):
+    if T != phonix.T:
+        raise KeyError(f"Phonix data are at {phonix.T} K only, not {T} K.")
+    return phonix.phonix_material(material)
 
 
 def _find(table, material, T):
@@ -136,8 +152,16 @@ def bulk_properties(material, T, kappa_source="repo"):
     kappa_source="table3" : IJHMT 2022a, Table III, from the full BTE. Elements
                             and binaries only.
 
+    A name such as 'mp-2534' gives a Phonix compound, at 300 K only. Its kappa is
+    the Peierls part, which is what the MFP spectrum describes.
+
     Lambda_0 always comes from the repository data. No interpolation in T or x.
     """
+    if material.startswith("mp-"):
+        if kappa_source != "repo":
+            raise KeyError("Table III has no Phonix compounds.")
+        m = _phonix(material, T)
+        return BulkProperties(material, T, m.Lambda0, m.kappa, "fit to Phonix curve", "Phonix")
     row, source = _find("bulk_from_raw_curves.csv", material, T), "fit to raw curve"
     kappa_label = "raw curve"
     if row is None:

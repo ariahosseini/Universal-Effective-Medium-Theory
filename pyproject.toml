@@ -46,7 +46,7 @@ bcm = "src/bcm"
 "bcm.raw_curves" = "Cumulative-Thermal-Conductivity"
 
 [tool.setuptools.package-data]
-bcm = ["data/*.csv"]
+bcm = ["data/*.csv", "data/*.npz", "data/PHONIX_LICENSE.txt"]
 "bcm.raw_curves" = ["*/*.kappacumul_MFP"]
 
 [tool.pytest.ini_options]
