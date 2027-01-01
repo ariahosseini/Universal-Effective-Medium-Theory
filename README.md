@@ -87,6 +87,16 @@ For pure crystals, Λ₀ at one temperature gives Λ₀ at others through kineti
 
 The function is `bcm.lambda0_crystal`. It matches the fits to 8% typically and to a factor of 1.31 at worst (Si at 200 K). It does not apply to alloys. [`docs/lambda0-temperature.md`](docs/lambda0-temperature.md) has the reasoning and the test.
 
+### Λ₀ from κ and the unit cell
+
+Where no MFP spectrum exists, `bcm.lambda0_estimate` gives a rough Λ₀ of a crystal at 300 K from its bulk conductivity and its primitive cell:
+
+```math
+\Lambda_0 \approx 0.020\;\kappa_{\rm bulk}\;v\,\sqrt{V}
+```
+
+Λ₀ is in nm, κ in W/(m K), V is the volume of the primitive cell in Å³ and v = V/n is the volume per atom. The rule is empirical, with its one constant set on the 6,490 compounds below. It is typically within a factor of 1.4, and within 3.2 for 95% of them. It does not apply to alloys. [`docs/phonix.md`](docs/phonix.md) has the test.
+
 ## Geometry parameters
 
 | Geometry | Function | $L_c$ | $S(0)$ |
@@ -136,6 +146,7 @@ All systems are in [`docs/closed_form_error.csv`](docs/closed_form_error.csv).
 | [`Cumulative-Thermal-Conductivity/`](Cumulative-Thermal-Conductivity) | 442 raw almaBTE curves, 200–800 K, with plots |
 | [`src/bcm/data/bulk_from_raw_curves.csv`](src/bcm/data/bulk_from_raw_curves.csv) | $\Lambda_0$, median MFP and $\kappa_{\rm bulk}$ for each raw curve |
 | [`src/bcm/data/bulk_recovered_from_history.csv`](src/bcm/data/bulk_recovered_from_history.csv) | Tables restored from this repository's history, including InGaP and InP |
+| [`src/bcm/data/phonix_300K.csv`](src/bcm/data/phonix_300K.csv) | $\Lambda_0$ and κ of 6,490 compounds from Phonix, at 300 K |
 | [`src/bcm/data/published_table1_pores.csv`](src/bcm/data/published_table1_pores.csv) | Pore geometry (reference 1, Table I) |
 | [`src/bcm/data/published_tables2_3_bulk.csv`](src/bcm/data/published_tables2_3_bulk.csv) | Λ₀ and full-BTE conductivity (reference 1, Tables II and III) |
 
@@ -156,6 +167,21 @@ python scripts/plot_closed_form_vs_spectrum.py
 python scripts/plot_lambda0_temperature.py
 pytest
 ```
+
+### 6,490 more crystals, at 300 K
+
+The package also holds Λ₀, κ and the MFP spectrum of 6,490 compounds from the [Phonix database](https://arxiv.org/abs/2504.21245). They are used by their Materials Project id:
+
+```python
+for m in bcm.find_phonix("Bi2Te3"):
+    print(m.mp_id, m.space_group, m.kappa, m.Lambda0)
+
+bcm.compare("mp-1265", 300, bcm.film_in_plane(100e-9))   # MgO
+```
+
+<p align="center"><img src="docs/figures/phonix.png" alt="Left: estimated against fitted Lambda_0. Right: error of the closed form against the full spectrum" width="850"></p>
+
+These come from an automated high-throughput calculation with a different code, and can differ a lot from the almaBTE values: Λ₀ of GaP is 762 nm there and 214 nm here. The two sets are kept apart. [`docs/phonix.md`](docs/phonix.md) has the comparison, the selection and the accuracy. If you use these data, please cite M. Ohnishi et al., npj Comput. Mater. **12**, 150 (2026).
 
 ## Figures
 
@@ -206,4 +232,4 @@ The bulk data were computed with [almaBTE](https://arxiv.org/abs/1704.04142). If
 
 ## License
 
-[MIT](LICENSE), for the code and the data.
+[MIT](LICENSE), for the code and the data. The Phonix tables are derived from [phonon_e3nn](https://github.com/phonix-db/phonon_e3nn), under [its own MIT license](src/bcm/data/PHONIX_LICENSE.txt).

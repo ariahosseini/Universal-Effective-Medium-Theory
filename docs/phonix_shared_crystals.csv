@@ -1,0 +1,7 @@
+material,mp_id,Lambda0_nm_almaBTE,Lambda0_nm_Phonix,kappa_almaBTE,kappa_Phonix,Xi_100nm_almaBTE,Xi_100nm_Phonix
+AlAs,mp-2172,236,429,81,92,0.36,0.27
+AlN,mp-661,165,266,259,261,0.42,0.34
+GaAs,mp-2534,183,220,43,40,0.40,0.37
+GaN,mp-804,254,351,231,208,0.35,0.30
+GaP,mp-2490,214,762,69,115,0.38,0.20
+Si,mp-149,491,369,160,122,0.26,0.29
