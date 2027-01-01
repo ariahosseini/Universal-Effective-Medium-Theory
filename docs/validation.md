@@ -1,6 +1,6 @@
 # Validation against published data, and added geometries
 
-Nothing on this page comes from the BCM papers. They compare the model with the BTE, in the figures of the main README.
+Nothing on this page comes from the BCM papers. They compare the model with the BTE, in the published figures shown in [`Validation/`](../Validation/README.md).
 
 ## Films
 

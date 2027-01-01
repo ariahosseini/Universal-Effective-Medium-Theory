@@ -4,8 +4,11 @@ The BCM against BTE simulations.
 
 ## Porous materials (OpenBTE)
 
-- `kappa.png`: porous Si, GaAs and InAs
-- `kappa_predic_alloys.png`: porous alloys
+Porous Si, GaAs and InAs:
+<p align="center"><img src="kappa.png" alt="BCM against BTE for porous Si, GaAs and InAs" width="500"></p>
+
+Porous GeSn, AlGaAs and InGaP:
+<p align="center"><img src="kappa_predic_alloys.png" alt="BCM against BTE for porous alloys" width="500"></p>
 
 ## Thin films, published (almaBTE)
 

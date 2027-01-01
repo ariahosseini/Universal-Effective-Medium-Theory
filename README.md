@@ -199,11 +199,7 @@ Without any adjusted parameter, the closed form is within 9% of all 11 Si membra
 
 ### Validation against the BTE
 
-Porous Si, GaAs and InAs (OpenBTE):
-<p align="center"><img src="Validation/kappa.png" alt="BCM against BTE for porous Si, GaAs and InAs" width="500"></p>
-
-Porous GeSn, AlGaAs and InGaP (OpenBTE):
-<p align="center"><img src="Validation/kappa_predic_alloys.png" alt="BCM against BTE for porous alloys" width="500"></p>
+Porous materials: the model is compared with OpenBTE simulations of Si, GaAs and InAs, and of the alloys GeSn, AlGaAs and InGaP, in [`Validation/`](Validation/README.md#porous-materials-openbte).
 
 Thin films of AlAs, GaN and Ge, 10 nm to 10 µm thick, 300 to 800 K (recalculated):
 <p align="center"><img src="docs/figures/films_recalculated.png" alt="Closed form against the exact isotropic film solution, in-plane and cross-plane" width="850"></p>
