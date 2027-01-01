@@ -1,6 +1,6 @@
 # Universal Effective Medium Theory
 
-[![PyPI](https://img.shields.io/pypi/v/ballistic-correction-model)](https://pypi.org/project/ballistic-correction-model/) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25702007.svg)](https://doi.org/10.5281/zenodo.25702007)
+[![PyPI](https://img.shields.io/pypi/v/ballistic-correction-model)](https://pypi.org/project/ballistic-correction-model/) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25702007.svg)](https://doi.org/10.5281/zenodo.25702007) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ariahosseini/Universal-Effective-Medium-Theory/blob/main/examples/tutorial.ipynb)
 
 Data and code for the **Ballistic Correction Model (BCM)**, a closed-form estimate of lattice thermal conductivity in nanostructured dielectrics: porous materials, thin films and nanowires.
 
@@ -34,6 +34,8 @@ for r in bcm.compare("Si0.8Ge0.2", 300, pores):
 ```
 
 Lengths are in metres, temperatures in K and conductivities in W/(m K). Each result names the method and the source of the bulk conductivity. More cases are in [`examples/quickstart.py`](examples/quickstart.py).
+
+**New here?** The [tutorial notebook](examples/tutorial.ipynb) goes from a bulk material to the conductivity of a film, a wire and a porous structure. [Open it in Colab](https://colab.research.google.com/github/ariahosseini/Universal-Effective-Medium-Theory/blob/main/examples/tutorial.ipynb) to run it in the browser, with nothing to install.
 
 The `bcm` package is an independent implementation of the model, added in December 2026.
 

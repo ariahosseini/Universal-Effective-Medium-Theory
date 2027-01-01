@@ -29,6 +29,8 @@ for r in bcm.compare("Si0.8Ge0.2", 300, pores):
 
 Lengths are in metres, temperatures in K and conductivities in W/(m K).
 
+The [tutorial notebook](https://colab.research.google.com/github/ariahosseini/Universal-Effective-Medium-Theory/blob/main/examples/tutorial.ipynb) runs in the browser, with nothing to install.
+
 ## What is included
 
 - The closed form, and a direct integral over the bulk mean-free-path spectrum to check it against.
